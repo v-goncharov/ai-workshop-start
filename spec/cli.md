@@ -4,6 +4,8 @@ A GitHub URL scans the default branch; `…/tree/<commit or branch>` scans that 
 An owner URL, `https://github.com/<owner>`, scans every repository of the organization or user ([which ones](analysis.md#a-whole-owner)).
 Prints the result **at once**; *nothing is stored*.
 `GITHUB_TOKEN`, optional: a higher GitHub rate limit, and private repositories.
+## Help
+`./skill-atlas help`, `./skill-atlas --help` and `./skill-atlas -h` print the same usage to stdout and exit with code 0.
 ## Output
 ```
 JetBrains/kotlin · 6 skills
