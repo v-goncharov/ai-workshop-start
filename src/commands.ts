@@ -32,7 +32,7 @@ const usage = `Usage: skill-atlas <command>
                                   description or path;
                                   --map: grouped by what they are about, by Claude (claude -p)
   serve [--port <n>]              open the web view at http://127.0.0.1:<n> (4400 by default)
-  help                            show this help`;
+  help, --help, -h                show this help`;
 
 /** Runs one command; returns its exit code. */
 export async function run(args: string[], context: Context): Promise<number> {
@@ -40,7 +40,7 @@ export async function run(args: string[], context: Context): Promise<number> {
   try {
     if (command === 'scan') await scanCommand(rest, context);
     else if (command === 'serve') await serveCommand(rest, context);
-    else if (command === 'help') context.print(usage);
+    else if (command === 'help' || command === '--help' || command === '-h') context.print(usage);
     else throw new AtlasError(`Unknown command: ${command}\n\n${usage}`);
     return 0;
   } catch (error) {
