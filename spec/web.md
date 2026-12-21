@@ -1,5 +1,5 @@
 # Web view
-`./skill-atlas serve [--port <n>]` serves the same scan in the browser, at `http://127.0.0.1:4400` by default.
+`./skill-atlas serve [-p <n> | --port <n>]` serves the same scan in the browser, at `http://127.0.0.1:4400` by default.
 It listens on *127.0.0.1 only*: the page can scan local directories.
 Against DNS rebinding, it answers only `Host: 127.0.0.1:<port>` or `localhost:<port>`; anything else → `403`.
 A scan asked for by another site (`Sec-Fetch-Site` neither `same-origin` nor `none`) → `403`.
@@ -111,5 +111,5 @@ An owner URL → `200` `{ owner, repositories, skipped, warnings }`: `owner` is 
 - `/jokes.js`: the idle alpaca's jokes, `src/web/static/jokes.js`
 - Anything else → `404`; anything but `GET` → `405` (but `POST` for `/api/map`, and only `POST` there)
 ## Command line
-- `--port 0`: any free port; it prints the address
+- `-p 0` or `--port 0`: any free port; it prints the address
 - A port in use → a clear message, exit code 1

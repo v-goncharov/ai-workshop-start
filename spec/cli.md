@@ -3,6 +3,7 @@
 A GitHub URL scans the default branch; `…/tree/<commit or branch>` scans that one.
 An owner URL, `https://github.com/<owner>`, scans every repository of the organization or user ([which ones](analysis.md#a-whole-owner)).
 Prints the result **at once**; *nothing is stored*.
+`./skill-atlas help`: every command with its options; each description starts in the same column.
 `GITHUB_TOKEN`, optional: a higher GitHub rate limit, and private repositories.
 ## Output
 ```
