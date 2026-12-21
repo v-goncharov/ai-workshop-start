@@ -31,7 +31,7 @@ const usage = `Usage: skill-atlas <command>
                                   --filter: only the skills with every word in the name,
                                   description or path;
                                   --map: grouped by what they are about, by Claude (claude -p)
-  serve [--port <n>]              open the web view at http://127.0.0.1:<n> (4400 by default)
+  serve [-p <n> | --port <n>]   open the web view at http://127.0.0.1:<n> (4400 by default)
   help                            show this help`;
 
 /** Runs one command; returns its exit code. */
@@ -145,10 +145,10 @@ function printGroups(groups: { name: string; skills: Listed[] }[], words: string
 export const DEFAULT_PORT = 4400;
 
 async function serveCommand(args: string[], context: Context) {
-  const usage = 'Usage: skill-atlas serve [--port <n>]';
+  const usage = 'Usage: skill-atlas serve [-p <n> | --port <n>]';
   let port = DEFAULT_PORT;
   if (args.length > 0) {
-    if (args.length !== 2 || args[0] !== '--port' || !/^\d+$/.test(args[1]) || Number(args[1]) > 65535) throw new AtlasError(usage);
+    if (args.length !== 2 || (args[0] !== '--port' && args[0] !== '-p') || !/^\d+$/.test(args[1]) || Number(args[1]) > 65535) throw new AtlasError(usage);
     port = Number(args[1]);
   }
   if (!context.serve) throw new AtlasError('serve runs only from the command line: ./skill-atlas serve');

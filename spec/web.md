@@ -1,5 +1,5 @@
 # Web view
-`./skill-atlas serve [--port <n>]` serves the same scan in the browser, at `http://127.0.0.1:4400` by default.
+`./skill-atlas serve [-p <n> | --port <n>]` serves the same scan in the browser, at `http://127.0.0.1:4400` by default.
 It listens on *127.0.0.1 only*: the page can scan local directories.
 Against DNS rebinding, it answers only `Host: 127.0.0.1:<port>` or `localhost:<port>`; anything else → `403`.
 A scan asked for by another site (`Sec-Fetch-Site` neither `same-origin` nor `none`) → `403`.
