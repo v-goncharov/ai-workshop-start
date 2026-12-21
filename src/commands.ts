@@ -31,7 +31,7 @@ const usage = `Usage: skill-atlas <command>
                                   --filter: only the skills with every word in the name,
                                   description or path;
                                   --map: grouped by what they are about, by Claude (claude -p)
-  serve [-p <n> | --port <n>]   open the web view at http://127.0.0.1:<n> (4400 by default)
+  serve [-p <n> | --port <n>]     open the web view at http://127.0.0.1:<n> (4400 by default)
   help                            show this help`;
 
 /** Runs one command; returns its exit code. */

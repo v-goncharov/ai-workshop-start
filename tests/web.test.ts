@@ -281,6 +281,14 @@ test('skill-atlas serve on a port in use → exit code 1', async (t) => {
   assert.equal(stderr, `Port ${port} is in use; pass another one: skill-atlas serve --port <n>\n`);
 });
 
+test('help lists serve -p with its description in the shared column', async () => {
+  const lines = (await atlas(['help'])).stdout.split('\n');
+  const serve = lines.find((line) => line.startsWith('  serve [-p <n> | --port <n>] ')) ?? '';
+  const help = lines.find((line) => line.startsWith('  help ')) ?? '';
+  assert.equal(serve.indexOf('open the web view'), help.indexOf('show this help'), `${serve}\n${help}`);
+  assert.ok(help.indexOf('show this help') > 0, help);
+});
+
 test('serve with a bad port → usage, exit code 1', async () => {
   for (const args of [['--port'], ['--port', 'abc'], ['--port', '70000'], ['-p'], ['-p', 'abc'], ['-p', '70000'], ['8080']]) {
     const result = await atlas(['serve', ...args]);
