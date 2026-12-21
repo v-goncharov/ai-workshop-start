@@ -111,5 +111,5 @@ An owner URL → `200` `{ owner, repositories, skipped, warnings }`: `owner` is 
 - `/jokes.js`: the idle alpaca's jokes, `src/web/static/jokes.js`
 - Anything else → `404`; anything but `GET` → `405` (but `POST` for `/api/map`, and only `POST` there)
 ## Command line
-- `--port 0`: any free port; it prints the address
+- `-p 0` or `--port 0`: any free port; it prints the address
 - A port in use → a clear message, exit code 1

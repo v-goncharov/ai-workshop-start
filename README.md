@@ -25,7 +25,7 @@ one group after another; if `claude` is missing or fails, a warning, and the usu
 beside the table. See [spec/map.md](spec/map.md).
 
 The same scan in the browser: `./skill-atlas serve` starts the web view at http://127.0.0.1:4400
-(`--port <n>` for another port). Paste a GitHub URL or a local directory; `?input=` keeps it in the
+(`-p <n>` or `--port <n>` for another port). Paste a GitHub URL or a local directory; `?input=` keeps it in the
 address, so a scan can be shared and reloaded; the page's filter follows the CLI's rules and goes in
 the address too, `&filter=`.
 
