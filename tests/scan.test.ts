@@ -275,3 +275,13 @@ test('a skill root too large for one answer → a warning, the skills that were 
   assert.equal(result.skills.length, 1);
   assert.deepEqual(result.warnings, ['.claude/skills has too many files to list at once; some of its skills may be missing']);
 });
+
+test('help: every description starts in the same column', async () => {
+  const lines = (await atlas(['help'])).stdout.split('\n').filter((line) => line.startsWith('  '));
+  // A wrapped description line: only spaces before the text; a command line: the command, 2+ spaces, the text.
+  const columns = lines.map((line) => (/^ {3,}\S/.test(line) ? line.search(/\S/) : line.match(/^( {2}\S.*? {2,})\S/)?.[1].length));
+  const described = columns.filter((column) => column !== undefined);
+  assert.ok(described.length >= 3, lines.join('\n'));
+  assert.deepEqual(new Set(described).size, 1, lines.join('\n'));
+  for (const command of ['scan', 'serve', 'help']) assert.ok(lines.some((line) => line.startsWith(`  ${command} `)), command);
+});
